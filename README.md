@@ -54,7 +54,7 @@ These differences were authored in the fixtures. They do not demonstrate that ca
 
 Run **ToolCall Lens: Open User Guide**, click **User guide** in Studio, or use the sidebar book icon to open the bundled HTML guide in your browser. It works offline and includes 14 manual checks with a downloadable results checklist. No public guide URL is required.
 
-See [the walkthrough](docs/QUICKSTART.md) or [standalone HTML guide](docs/media/user-guide.html) for project persistence, editing, negative checks, and troubleshooting.
+See [the walkthrough](docs/QUICKSTART.md) or the [HTML guide and Marketplace post-install test suite](https://omnixlabsorg.github.io/ToolCall-Lens/) for the practical billing-support example, project persistence, editing, negative checks, and troubleshooting. The hosted guide is public; the extension's guide command still opens its bundled offline copy.
 
 ## Commands
 
