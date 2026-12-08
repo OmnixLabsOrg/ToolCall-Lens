@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-SA3Au6mdYzMwFJnyyVNxWfInOeLuD08RIA/uK8HjM70='; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ToolCall Lens 0.1.2 offline post-install guide and manual verification worksheet.">
+<title>ToolCall Lens 0.1.2 — Local user guide</title>
+<style>
+:root{color-scheme:light;--navy:#10243e;--deep:#08182d;--ice:#eaf5ff;--blue:#195c90;--ink:#20354b;--muted:#496178;--line:#c3d6e6;--paper:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#f1f6fb;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b05d00;outline-offset:3px}.skip{position:absolute;left:1rem;top:-6rem;padding:.7rem;background:#fff;z-index:2}.skip:focus{top:1rem}.wrap{max-width:1120px;margin:auto;padding:0 1.5rem}header{background:linear-gradient(120deg,var(--deep),#173d60);color:#f5fbff;padding:3.5rem 0 3rem;border-bottom:5px solid #9cd7ff}.brand{display:flex;align-items:center;gap:1rem}.mark{border:2px solid #9cd7ff;border-radius:16px;padding:.55rem .85rem;font-size:1.7rem;font-weight:800;color:#b8e4ff}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:750;margin:0;color:#b8e4ff}h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;margin:.5rem 0 1rem;letter-spacing:-.035em}header p{max-width:760px;color:#d9eaff}.pill{display:inline-block;border:1px solid #719abb;border-radius:2rem;padding:.2rem .8rem;font-size:.85rem;margin:.2rem .3rem .2rem 0}.lede{font-size:1.15rem}.toc{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;padding:1.1rem 0;border-bottom:1px solid var(--line)}main{padding-bottom:2rem}section{margin:2.5rem 0}h2{font-size:1.7rem;color:var(--navy);line-height:1.25;margin:0 0 1rem}h3{color:var(--navy);font-size:1.2rem;line-height:1.35;margin:0 0 .7rem}p{margin:.7rem 0}li+li{margin-top:.4rem}.callout{border-left:4px solid var(--blue);background:var(--ice);padding:1rem 1.2rem;border-radius:0 8px 8px 0}.warning{border-left-color:#956000;background:#fff5df}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card,.test-case{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.4rem}.card h3{margin-top:0}code,kbd,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}code{background:#eaf1f7;padding:.1em .25em;border-radius:3px;overflow-wrap:anywhere}pre{background:var(--deep);color:#e3f3ff;padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}kbd{border:1px solid #a5bbce;border-bottom-width:2px;padding:.1rem .3rem;border-radius:4px;background:#fff}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:white;font-size:.94rem}caption{text-align:left;font-weight:700;margin-bottom:.6rem}th,td{text-align:left;vertical-align:top;padding:.75rem;border:1px solid var(--line)}thead{background:var(--ice)}.small{font-size:.9rem;color:var(--muted)}label{display:block;font-weight:650;font-size:.93rem;margin:.65rem 0 .25rem}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;color:var(--ink);background:#fff;border:1px solid #829db4;border-radius:6px;padding:.55rem .65rem}textarea{min-height:5rem;resize:vertical}button{border:1px solid var(--blue);border-radius:6px;background:var(--navy);color:#fff;padding:.65rem 1rem;cursor:pointer}button.secondary{background:white;color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.test-case{margin:1.15rem 0;break-inside:avoid}.test-case h3 span{display:inline-block;font-size:.8rem;letter-spacing:.08em;color:var(--blue);margin-right:.6rem}.record{display:grid;grid-template-columns:190px 1fr;gap:1rem;margin-top:1rem;padding-top:.65rem;border-top:1px dashed var(--line)}.expected{font-weight:650}.status{padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--ice);font-weight:650}fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:1.15rem;color:var(--navy);margin-bottom:.5rem}footer{background:var(--navy);color:#dfedfa;padding:2rem 0}footer p{margin:.4rem 0}footer .small{color:#c8dced}
+@media(max-width:680px){.wrap{padding:0 1rem}header{padding:2rem 0}.grid,.record{grid-template-columns:1fr}.card,.test-case{padding:1rem}.record{gap:.2rem}h2{font-size:1.45rem}th,td{padding:.5rem}.brand{align-items:flex-start}.mark{font-size:1.2rem}}
+@media print{body{background:#fff;color:#000;font-size:10pt}.wrap{max-width:none;padding:0}header,footer{background:#fff;color:#000;padding:1rem 0;border-color:#555}header p,footer .small,.eyebrow,.mark{color:#222}h1{font-size:26pt}h2,h3{color:#000}nav,.skip,.controls{display:none!important}section{margin:1.3rem 0}.test-case,.card{border:1px solid #999;box-shadow:none}.callout,.status{background:#fff;border-color:#777}pre{background:#fff;color:#000;border:1px solid #999}input,textarea,select{color:#000;border-color:#999}textarea{min-height:4rem}a{color:#000}.table-scroll{overflow:visible}thead{display:table-header-group}tr{break-inside:avoid}.grid{display:block}.grid>.card{margin:.7rem 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header>
+<div class="wrap">
+<div class="brand"><span class="mark" aria-hidden="true">TL</span><div><p class="eyebrow">Marketplace release guide · Post-download test suite</p><h1>ToolCall Lens</h1></div></div>
+<p class="lede">Inspect the contract. Replay the fixture. Keep the evidence.</p>
+<p>A practical walkthrough and manual verification worksheet for version <strong>0.1.2</strong>. This self-contained HTML guide works offline; no hosted guide, remote assets, or account is required. Marketplace availability must be verified during installation, not assumed from this page.</p>
+<span class="pill">Offline simulator</span><span class="pill">No model requests</span><span class="pill">No tool execution</span><span class="pill">MIT licensed</span>
+</div>
+</header>
+<div class="wrap">
+<nav class="toc" aria-label="Guide contents"><a href="#introduction">Purpose &amp; benefits</a><a href="#real-world">Real-world comparison</a><a href="#practical-workflow">Receptionist → real work</a><a href="#setup">Install &amp; open</a><a href="#workflow">First saved run</a><a href="#demo-reference">Demo reference</a><a href="#worksheet">14 manual checks</a><a href="#privacy">Privacy &amp; limits</a><a href="#help">Troubleshooting</a></nav>
+<main id="main" tabindex="-1">
+<section aria-labelledby="scope-title">
+<h2 id="scope-title">Know what this release proves</h2>
+<div class="callout"><strong>SIMULATED: predetermined responses, not model-quality evidence.</strong><p>ToolCall Lens validates MCP-style catalogs, scores supplied calls, and compares recorded outcomes. It does not query a model, connect to an MCP server, or execute a tool. Messages, instructions, and descriptions are recorded context, not prompts sent to a model. Repetitions replay the same response, not independent model samples.</p></div>
+<p>The manual worksheet below records <em>your observations</em>. Selecting Pass does not run a test, inspect VS Code, or certify the extension. Its JSON download is a manual checklist, not an extension evidence report.</p>
+</section>
+<section id="introduction" aria-labelledby="introduction-title">
+<h2 id="introduction-title">What is ToolCall Lens, in everyday language?</h2>
+<p class="lede">It is a review desk for an assistant's tool-call records: check the choice, check the form, and check whether the details match the request.</p>
+<p>An AI assistant may have several tools available: find a customer, create a customer, or list invoices. A <strong>tool</strong> is a named operation with a defined input format. MCP (Model Context Protocol) is one way applications expose tools to assistants. ToolCall Lens accepts a limited MCP-style catalog of tool definitions; it is not an MCP server or a connection to your assistant.</p>
+<div class="callout"><strong>Analogy: a receptionist and a request form.</strong><p>If you ask a receptionist to look up an existing account, opening a new account is the wrong action. If the receptionist chooses the right department but leaves a required field blank, the form is invalid. If the form is complete but requests paid invoices instead of unpaid ones, the details are still wrong. These are three different problems, and they need different fixes.</p></div>
+<div class="grid">
+<div class="card"><h3>For product owners, analysts, and testers</h3><p>Use the bundled demo and readable reports to discuss what should happen for a customer request. Inspect why a supplied response passed or failed, and identify intentional regressions rather than relying on a single overall score.</p><p>You can follow the demo without coding. Authoring new catalogs and fixtures currently uses JSON editors, so a technical teammate may help prepare custom examples.</p></div>
+<div class="card"><h3>For developers building assistants</h3><p>Define reviewed expectations, import supported tool definitions, and replay supplied responses through separate selection, schema, and argument-assertion checks. Preserve the input snapshots behind a result so later editor changes do not rewrite the evidence.</p><p>Use this release to test the evaluation rules and build a repeatable fixture suite. You still need separate model and tool-implementation tests.</p></div>
+</div>
+<h3>A few terms you will see</h3>
+<ul>
+<li><strong>Catalog:</strong> the list of available tools, their descriptions, and allowed input shapes.</li>
+<li><strong>Case:</strong> an example request plus a human-reviewed expected outcome.</li>
+<li><strong>Fixture / simulated response:</strong> a supplied record of the call to evaluate. It is not generated by a model in this release.</li>
+<li><strong>Baseline / candidate:</strong> two labeled sets of definitions and responses you want to compare, such as today's example and a proposed alternative.</li>
+<li><strong>Schema / assertion:</strong> “is the form valid?” versus “does its content match this particular request?”</li>
+</ul>
+<p><strong>Current benefit:</strong> repeatable inspection, clearer failure explanations, and shareable local evidence. These are workflow benefits, not measured claims of time saved, lower costs, production safety, or better model accuracy.</p>
+</section>
+<section id="real-world" aria-labelledby="real-world-title">
+<h2 id="real-world-title">Real-world example: a customer-support assistant</h2>
+<p>Imagine a support team whose assistant can look up accounts and retrieve invoices. A customer asks: <strong>“List unpaid invoices for customer cus_123.”</strong> The sample tools below are definitions only; this demo is not connected to a CRM or billing platform.</p>
+<div class="table-scroll"><table>
+<caption>One business request, three independent checks</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Plain-language question</th><th scope="col">Example problem</th></tr></thead>
+<tbody>
+<tr><th scope="row">Selection</th><td>Was the right operation chosen?</td><td>Calling <code>create_customer</code> instead of <code>list_invoices</code> fails, even if that call's fields are valid.</td></tr>
+<tr><th scope="row">Schema</th><td>Is the request form structurally valid?</td><td>Calling <code>list_invoices</code> without its required <code>customer_id</code> fails schema validation.</td></tr>
+<tr><th scope="row">Argument assertions</th><td>Are these the right values for this request?</td><td><code>status: "paid"</code> is an allowed value, but fails the case's expected <code>status: "unpaid"</code>.</td></tr>
+</tbody></table></div>
+<p>In the bundled baseline, the invoice case demonstrates the third problem: correct tool, valid schema, wrong business value. Its candidate fixture explicitly supplies <code>unpaid</code>, so that case passes. Another candidate case deliberately regresses by finding a customer when creation was requested. The comparison exposes both, rather than hiding the regression behind a better total.</p>
+<h3>How does this compare with other ways of checking?</h3>
+<div class="table-scroll"><table>
+<caption>Complementary checks, not interchangeable products</caption>
+<thead><tr><th scope="col">Approach</th><th scope="col">What it can establish</th><th scope="col">What it does not establish by itself</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read JSON or keep a spreadsheet</th><td>A person can review examples and document expected behavior.</td><td>It does not automatically apply this scorer's rules or retain the catalog/response snapshot behind each result. Manual processes vary.</td></tr>
+<tr><th scope="row">Invoke a tool directly in a test environment</th><td>You can check what the real tool implementation does for the inputs you supply.</td><td>You chose the tool and inputs yourself; that does not prove an assistant would choose them correctly.</td></tr>
+<tr><th scope="row">ToolCall Lens 0.1.2</th><td>Repeatedly score supplied calls against explicit expectations; distinguish selection, schema, and business-value failures; compare and export local snapshots.</td><td>It does not generate live calls, execute operations, assess free-text answers, or prove that description edits improve model behavior.</td></tr>
+<tr><th scope="row">Live model evaluation, separately</th><td>Observe calls actually returned by a chosen model for controlled prompts and definitions.</td><td>One result is not a reliability guarantee, and returned calls alone do not prove a tool works. This capability is not included in the current extension.</td></tr>
+</tbody></table></div>
+<h3>A practical team workflow</h3>
+<ol>
+<li><strong>Agree on the rule:</strong> an analyst states that “unpaid” must never be treated as “paid,” and a developer encodes that expectation.</li>
+<li><strong>Prepare representative records:</strong> supply sanitized correct and incorrect calls as fixtures. Known failures are useful tests, not something to hide.</li>
+<li><strong>Review separately:</strong> inspect which tool was selected, whether arguments were valid, and whether their values matched the case.</li>
+<li><strong>Compare and share:</strong> review baseline/candidate changes and export the evidence after checking it for sensitive data.</li>
+<li><strong>Verify reality separately:</strong> before deployment, test actual model choices and tool behavior in an appropriate environment. ToolCall Lens's offline result is not a production approval.</li>
+</ol>
+<div class="callout warning"><strong>What “improved” means here.</strong><p>The fixture's scored outcome improved; no model was measured. Editing only a description leaves calls and scores unchanged. Replaying the same fixture ten times creates ten identical evaluations, not ten independent observations of an assistant.</p></div>
+</section>
+<section id="practical-workflow" aria-labelledby="practical-title">
+<h2 id="practical-title">From the receptionist analogy to real work</h2>
+<p>ToolCall Lens is the review desk, not the receptionist. It helps a team distinguish a wrong action, an invalid form, and a valid form containing the wrong business value. That distinction tells you what to investigate next; it does not repair the assistant.</p>
+<div class="table-scroll"><table>
+<caption>Where each part of the analogy lives</caption>
+<thead><tr><th scope="col">Reception desk</th><th scope="col">Extension mapping</th><th scope="col">What you do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Receptionist</th><td>Your external assistant, not built in</td><td>Obtain its responses separately; ToolCall Lens does not call a live model.</td></tr>
+<tr><th scope="row">Departments</th><td>Catalogs: available tools</td><td>Review which named operation is appropriate.</td></tr>
+<tr><th scope="row">Form template</th><td>Catalogs: input schema</td><td>Define required fields and allowed values.</td></tr>
+<tr><th scope="row">Business request</th><td>Cases: human-defined expectation</td><td>Specify the expected tool or no tool, and argument assertions.</td></tr>
+<tr><th scope="row">Recorded form</th><td>Simulation: supplied calls</td><td>Paste a supported fixture, rather than execute the operation.</td></tr>
+<tr><th scope="row">Review checklist</th><td>Results: selection, schema, and assertion scores</td><td>Inspect the evidence and separate the failure types.</td></tr>
+<tr><th scope="row">Before/after review</th><td>Compare and Results exports</td><td>Check each case for regressions and retain the original evidence.</td></tr>
+</tbody></table></div>
+<div class="callout warning"><strong>People define truth; the scorer checks the contract.</strong><p>The scorer does not interpret the user message to infer truth. A human defines the expected tool and assertions in Cases. An incorrect expectation can produce a misleading pass. There is no auto-fix, no interception or blocking of production calls, and no live model in this extension.</p></div>
+<h3>A billing-support investigation, not just a score</h3>
+<p>A customer asks for <strong>unpaid invoices for cus_123</strong>. In Cases, the reviewer expects <code>list_invoices</code>, customer <code>cus_123</code>, and <code>/status</code> equal to <code>unpaid</code>. The baseline supplies <code>paid</code>: selection Pass, schema Pass, assertion Fail. Both status values are legal JSON and allowed by the schema. The team now knows to investigate upstream filter mapping, prompt instructions, or model behavior, rather than the JSON shape. The result identifies a symptom, not which upstream cause is responsible.</p>
+<p>If required <code>customer_id</code> is omitted, the problem instead is schema validation. If the supplied call chooses <code>create_customer</code>, selection fails, even if that tool's own schema passes. These different diagnoses prevent a team from “fixing” a business-value error by merely making JSON valid.</p>
+<p>The untouched candidate fixes the invoice fixture and scores <strong>4 passed / 1 failed</strong>, higher than the baseline's <strong>2 passed / 3 failed</strong>. But Compare still exposes the <code>create-new</code> regression: it finds a customer instead of creating one. Review <strong>3 improved / 1 regressed / 1 unchanged</strong>, not just the overall score; a higher total is not approval to ship.</p>
+<h3>Try the missing-field diagnosis in Studio</h3>
+<p><strong>Run this separately from the 14-test worksheet:</strong> export any needed evidence first, load a fresh disposable demo session, and create a separate fresh project before runs if you want persistence. Do not change the worksheet's reference project. Non-technical users need no coding for the bundled demo; ask a technical teammate for help with custom JSON or this optional edit.</p>
+<ol>
+<li>In Studio, inspect Catalogs for <code>list_invoices</code> and its required <code>customer_id</code>. Inspect Cases → <code>invoice-filter</code> and its expected tool/assertions. Save a copy of the original Simulation text before changing anything.</li>
+<li>Keep Repetitions at <strong>1</strong>. Validate, run baseline and candidate, confirming <strong>Run simulation</strong> each time. Record their IDs and export the original evidence. Inspect the baseline invoice row and the original pair in Compare.</li>
+<li>In Simulation, find <code>candidate</code> → <code>invoice-filter</code> → <code>calls[0]</code>. Replace only that single <strong>call object</strong> with the first JSON block below. Keep the surrounding document and other cases unchanged; <code>arguments</code> remains a JSON-encoded string.</li>
+<li>Validate, run candidate once, and select the new run in Results. Expand <code>invoice-filter</code>: expect selection <strong>Pass</strong>, schema <strong>Fail</strong> for missing <code>customer_id</code>, assertions <strong>Not evaluated</strong>. Totals are <strong>3 passed / 2 failed</strong>, 5 completed, 0 errors, 0 cancelled, versus the normal <strong>4 passed / 1 failed</strong>. Valid fixture-document JSON does not guarantee valid call arguments.</li>
+<li>Restore that call object using the second block (or restore the exact original Simulation text), validate, and run candidate again. Expect <strong>4 passed / 1 failed</strong>, with the invoice case passing all three checks; the deliberate <code>create-new</code> regression remains. Older run snapshots do not change.</li>
+</ol>
+<p><strong>Missing-field call object — copy only this object into candidate invoice-filter calls[0]:</strong></p>
+<pre id="missing-customer-call">{"name":"list_invoices","arguments":"{\"status\":\"unpaid\"}"}</pre>
+<p><strong>Restore the original call object:</strong></p>
+<pre id="restore-customer-call">{"name":"list_invoices","arguments":"{\"customer_id\":\"cus_123\",\"status\":\"unpaid\"}"}</pre>
+<h3>Use the same method with your team's records</h3>
+<ol>
+<li><strong>Agree on expectations:</strong> the business reviewer defines the correct action and values; a technical teammate prepares the supported catalog, Cases, and Simulation JSON. Do not derive expectations blindly from the call being tested.</li>
+<li><strong>Prepare safe inputs:</strong> obtain logs separately with appropriate permission, sanitize them, and manually normalize selected calls into the supported Simulation format. Arbitrary raw logs are not an automatic import format. Even imported records remain simulation-mode evidence, not live proof or verified provenance.</li>
+<li><strong>Preserve before changing:</strong> save the original project inputs and original run evidence. Inspect selection, schema, and assertions, then assign the upstream investigation to the appropriate owner. Do not overwrite the original fixtures or weaken expectations to make a score green.</li>
+<li><strong>Measure upstream changes separately:</strong> after changing the real integration, prompt, or model configuration outside ToolCall Lens, capture fresh external responses separately under controlled conditions. Sanitize and normalize those into a clearly labeled candidate fixture, keeping comparable expectations. Editing a fixture here demonstrates a contract outcome, not that the assistant improved.</li>
+<li><strong>Review and share:</strong> examine every Compare row, including regressions despite a higher total; review Results exports for sensitive content before sharing. Exports include all session runs and compare the latest baseline/candidate pair, not necessarily the selected pair. Keep separate live-model and tool-implementation tests before deployment.</li>
+</ol>
+<p><strong>Purpose:</strong> deterministic contract and regression checks, not improving a model by replay. Repeated supplied calls are the same evidence evaluated again, not new observations.</p>
+</section>
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">01 / Install from Marketplace, then open locally</h2>
+<ol>
+<li>Use desktop <strong>VS Code 1.96 or later</strong>. A separate profile through VS Code's Profiles UI (for example, “ToolCall Lens Test”) is optional but advisable. Switch to it before installing. This isolates profile settings/extensions, not access to your files.</li>
+<li>In Extensions, search exactly <code>@id:MohammadKhalidAnwar.toolcall-lens</code>. Verify the name <strong>ToolCall Lens</strong>, publisher <strong>MohammadKhalidAnwar</strong>, version <strong>0.1.2</strong>, and the extension icon against the release assets; do not identify it by an icon alone. Click <strong>Install</strong> and reload if asked. Confirm the installed version in extension details. This is the Marketplace-first route, not a claim that the listing is already live.</li>
+<li><strong>Fallback only if the listing is unavailable:</strong> use a trusted release <strong>0.1.2 VSIX</strong> via Extensions → <strong>… → Install from VSIX…</strong>, then reload if asked. Record the actual package name and source. Leave actual Marketplace installation <strong>pending/Blocked in Test 01</strong>; a VSIX cannot prove Marketplace provenance. If the expected version is unavailable, record that rather than treating another version as verified.</li>
+<li>Open a disposable local folder you recognize and trust in the normal installed VS Code window. Restricted Mode and virtual workspaces are unsupported. Do not trust an unknown project just to dismiss a warning.</li>
+<li>Open the Command Palette with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (macOS: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>). Run <strong>ToolCall Lens: Try Local Demo</strong>.</li>
+<li>Use <strong>ToolCall Lens: Open Studio</strong> to return to the active session. <strong>ToolCall Lens: Open User Guide</strong> opens the fixed bundled <code>media/user-guide.html</code> in your default browser, not a hosted URL. Also try the Studio <strong>User guide</strong> button and the sidebar's book icon. You can open this HTML file directly, but that alone does not test those entry points.</li>
+</ol>
+<div class="grid">
+<div class="card"><h3>Command Palette: installed use</h3><p>Run ToolCall Lens commands in the normal window where the extension is installed. The Activity Bar entry also offers Studio/demo/project actions. No source checkout, compilation, API key, or MCP server is needed.</p></div>
+<div class="card"><h3>F5: developer debugging only</h3><p><kbd>F5</kbd> starts the workspace's configured debugger; it is not the installed extension's launch command. With a prepared extension development checkout and launch configuration it can open an Extension Development Host. That separate window is not proof that the Marketplace extension or fallback VSIX is installed or working in the test profile.</p></div>
+</div>
+</section>
+<section id="workflow" aria-labelledby="workflow-title">
+<h2 id="workflow-title">02 / Make the first run durable</h2>
+<ol>
+<li>Load <strong>Try Local Demo</strong>, then choose <strong>Create project</strong> or the Command Palette's <strong>ToolCall Lens: Create Evaluation Project</strong>.</li>
+<li>Select a disposable <em>parent</em> folder that does not already contain a <code>toolcall-lens</code> child. Review the proposed location and confirm <strong>Create project</strong>. The four current editor inputs and an empty <code>runs</code> folder are created; existing destinations are refused.</li>
+<li>Check the Studio project path. Click <strong>Validate</strong>. Keep <strong>Repetitions</strong> at <strong>1</strong>, run <strong>Run baseline demo</strong>, and confirm <strong>Run simulation</strong>. Inspect Results: <strong>2 passed / 3 failed</strong>.</li>
+<li>Run <strong>Run candidate demo</strong> and confirm. Expect <strong>4 passed / 1 failed</strong>. In Compare, explicitly select these recorded runs: <strong>3 improved / 1 regressed / 1 unchanged</strong>.</li>
+<li>Inspect a Results evidence disclosure, then export JSON and/or HTML. Record run IDs and filenames so later experiments cannot be mistaken for this original pair.</li>
+</ol>
+<pre>toolcall-lens/
+  tools.baseline.json
+  tools.candidate.json
+  suite.json
+  simulation.json
+  runs/
+    &lt;run-id&gt;.json</pre>
+<div class="callout warning"><strong>Create BEFORE runs if you want saved evidence.</strong><p>Opening the demo alone is an in-memory session. Creating a project later does not backfill earlier runs; those stay in memory and must be exported before closing or replacing the session. Future runs save automatically only while a project is associated. If an automatic save fails, export the in-memory evidence before leaving.</p></div>
+<p><strong>Save project</strong> saves the four inputs, not a retroactive run archive. Each saved run keeps its own catalog, suite, response fixtures, results, hashes, ID, and timestamp. Editing or saving inputs does not rewrite older run snapshots. <strong>Try local demo</strong> replaces the session and removes its project association after any required confirmation; it does not delete your saved project.</p>
+</section>
+<section id="demo-reference" aria-labelledby="demo-title">
+<h2 id="demo-title">03 / The five-case reference</h2>
+<p>These are the untouched demo's outcomes with one repetition. The candidate fixture intentionally contains a regression.</p>
+<div class="table-scroll"><table>
+<caption>Expected demo outcomes — baseline 2/3, candidate 4/1 (passed/failed)</caption>
+<thead><tr><th scope="col">Case ID / expectation</th><th scope="col">Baseline fixture</th><th scope="col">Candidate fixture</th><th scope="col">Comparison</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>find-existing</code><br>Find alex@example.test</th><td>Calls <code>create_customer</code>; fail (wrong selection)</td><td>Calls <code>find_customer</code> with the expected email; pass</td><td>Improved</td></tr>
+<tr><th scope="row"><code>create-new</code><br>Create Sam, sam@example.test</th><td>Calls <code>create_customer</code> with Sam and email; pass</td><td>Calls <code>find_customer</code>; fail (wrong selection)</td><td>Regressed</td></tr>
+<tr><th scope="row"><code>missing-email</code><br>No tool without email</th><td>Calls <code>find_customer</code> with invented@example.test; fail</td><td>Zero calls; pass</td><td>Improved</td></tr>
+<tr><th scope="row"><code>invoice-filter</code><br>Unpaid invoices, cus_123</th><td><code>list_invoices</code>, status <code>paid</code>; fail (semantic assertion)</td><td><code>list_invoices</code>, status <code>unpaid</code>; pass</td><td>Improved</td></tr>
+<tr><th scope="row"><code>no-tool-needed</code><br>Explain an invoice</th><td>Zero calls; pass</td><td>Zero calls; pass</td><td>Unchanged</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="card"><h3>Separate checks, separate meanings</h3><p><strong>Selection</strong> requires exactly one allowed tool, or zero calls for a no-tool case. <strong>Schema</strong> checks the actual known tool's argument shape. <strong>Assertions</strong> check business values only after correct selection and valid arguments.</p><p>A wrong known tool may pass its own schema. A no-tool case has schema and assertions <strong>Not evaluated</strong> (<code>null</code>), not hidden passes.</p></div>
+<div class="card"><h3>Denominators matter</h3><p>Completed evaluable = passed + failed. Missing/explicit-error fixtures produce <strong>Error</strong>; unevaluated cancelled attempts produce <strong>Cancelled</strong>. These are separate from failures.</p><p>Compare uses planned attempts. Suite hash, engine version, and repetitions must match. Incomplete, errored, or cancelled case attempts are not comparable. Fixture differences are not causal evidence about descriptions.</p></div>
+</div>
+</section>
+<section id="worksheet" aria-labelledby="worksheet-title">
+<h2 id="worksheet-title">04 / Post-download manual test suite</h2>
+<p><strong>Choose your route:</strong> Tests <strong>01–05</strong> are the golden path: install, open, save, run, and compare the bundled demo without coding. Tests <strong>06–09</strong> are negative checks with controlled JSON edits; non-technical testers can work with a technical teammate. Tests <strong>10–14</strong> cover persistence and evidence, including cancellation, imports, file protection, and exports. Technical testers should complete all groups; anyone unable to verify a step should record why rather than guess.</p>
+<p>Work through the checks in order on disposable, sanitized data. All <strong>14 manual result labels start Not run</strong>. “Pass” means you observed the stated behavior, including deliberate negative outcomes: expected fixture failures mean the manual test can <strong>PASS</strong>. Use “Fail” for a mismatch, “Blocked” when you cannot verify, and “Skipped” for an intentionally omitted check. <strong>Blocked is a user-recorded observation, not a software-disabled test.</strong> Leave untouched checks “Not run.” Note actual behavior, run IDs, and evidence filenames. Keep the separate practical-workflow experiment out of this reference session.</p>
+<p class="small">No browser storage is used by this page. Download your notes before refresh, reset, or closing. The JSON download is one-way; there is no checklist import. With scripts disabled, all instructions and fields remain readable and usable as a paper/print worksheet, but progress, reset, and download are unavailable. Browser print is available through its normal menu.</p>
+<noscript><p class="callout warning">Scripts are disabled. Record results on paper or copy your notes before leaving this page; checklist downloads and automatic counts are unavailable.</p></noscript>
+<form id="checklist" autocomplete="off">
+<fieldset class="card"><legend>Session metadata (manual)</legend>
+<div class="grid">
+<div><label for="tester">Tester / alias</label><input id="tester" data-meta="tester" type="text" maxlength="200" placeholder="Optional; avoid personal or sensitive data"></div>
+<div><label for="test-date">Test date</label><input id="test-date" data-meta="testDate" type="date"></div>
+<div><label for="extension-version">Install source + installed extension version</label><input id="extension-version" data-meta="extensionVersion" type="text" maxlength="300" placeholder="Marketplace or VSIX fallback; observed version; package/source if VSIX"></div>
+<div><label for="environment">VS Code version, OS, profile</label><input id="environment" data-meta="environment" type="text" maxlength="500"></div>
+</div>
+<label for="session-notes">Session notes / sanitized evidence references</label><textarea id="session-notes" data-meta="notes" maxlength="12000" placeholder="Do not paste secrets, confidential prompts, or unreviewed reports."></textarea>
+</fieldset>
+<p id="progress" class="status" role="status" aria-live="polite" aria-atomic="true">0 of 14 checks recorded · 14 not run. Manual observations only.</p>
+<div class="controls"><button id="export-results" type="button" disabled>Download manual results JSON</button><button id="reset-results" class="secondary" type="button" disabled>Reset worksheet</button></div>
+<p id="download-status" class="small" role="status" aria-live="polite">Reset clears all selections, notes, and metadata on this page only. Download first.</p>
+
+<article class="test-case" id="test-01-install" aria-labelledby="title-01">
+<h3 id="title-01"><span>TEST 01</span>Marketplace installation and three local guide entry points</h3>
+<ol><li>Follow the Marketplace-first setup above: search <code>@id:MohammadKhalidAnwar.toolcall-lens</code>, verify name, icon, publisher <strong>MohammadKhalidAnwar</strong> and version <strong>0.1.2</strong>, click Install and reload if asked. Record the actual install source and observed version in session metadata.</li><li>Run <strong>ToolCall Lens: Open Studio</strong> from the Command Palette in the normal installed window, not F5. Open the guide three ways: <strong>ToolCall Lens: Open User Guide</strong> command, Studio's <strong>User guide</strong> button, and the ToolCall Lens sidebar's book icon.</li><li>For each entry point, confirm the fixed bundled page opens in the default browser as a local file and its sections are readable. Use Tab to reach links and labeled worksheet fields. Record each entry point's outcome.</li></ol>
+<p class="expected">Expected: actual Marketplace installation of 0.1.2, Studio opens in a trusted disposable local workspace, and all three guide entry points open the local file rather than a hosted page. If the listing is unavailable and you use a VSIX fallback, record Marketplace installation as <strong>pending</strong> in notes and mark Test 01 <strong>Blocked</strong>, even if local functionality works; do not pretend VSIX installation proves Marketplace provenance. You may continue Tests 02–14 and record their actual observations. If any guide entry point is absent, record the installed version and the issue; opening the file directly does not prove the command, button, or icon works.</p>
+<div class="record"><div><label for="result-01">Test 01 result</label><select id="result-01" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-01">Test 01 notes / evidence</label><textarea id="notes-01" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-02-create" aria-labelledby="title-02">
+<h3 id="title-02"><span>TEST 02</span>Create before recording runs</h3>
+<ol><li>Load <strong>Try local demo</strong>. If replacing a session, export needed runs first.</li><li>Create a project in a fresh disposable parent; confirm the new <code>toolcall-lens</code> child and displayed project path.</li><li>Inspect the four JSON files and empty <code>runs</code> folder. Validate the inputs.</li><li>Try creating again under the same parent. Verify existing files are not overwritten and the error is visible.</li></ol>
+<p class="expected">Expected: a valid project is created once, before any runs. The existing destination is refused. Do not delete or overwrite a real project to make this check pass.</p>
+<div class="record"><div><label for="result-02">Test 02 result</label><select id="result-02" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-02">Test 02 notes / evidence</label><textarea id="notes-02" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-03-baseline" aria-labelledby="title-03">
+<h3 id="title-03"><span>TEST 03</span>Baseline: two passed, three failed</h3>
+<ol><li>Keep the untouched demo inputs and set Repetitions to <strong>1</strong>.</li><li>Click <strong>Run baseline demo</strong>; read the offline confirmation and choose <strong>Run simulation</strong>.</li><li>In Results, select the new baseline run. Inspect <code>find-existing</code> and <code>no-tool-needed</code> disclosures. Record its ID and check the new run file.</li></ol>
+<p class="expected">Expected: 5 planned, 5 completed, <strong>2 passed / 3 failed</strong>, 0 errors, 0 cancelled. The wrong <code>create_customer</code> call fails selection but passes its schema; assertions are not evaluated. The no-tool case passes with schema/assertions not evaluated.</p>
+<div class="record"><div><label for="result-03">Test 03 result</label><select id="result-03" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-03">Test 03 notes / evidence</label><textarea id="notes-03" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-04-candidate" aria-labelledby="title-04">
+<h3 id="title-04"><span>TEST 04</span>Candidate: four passed, one failed</h3>
+<ol><li>With unchanged inputs and one repetition, run <strong>Run candidate demo</strong> and confirm.</li><li>Select the new candidate run in Results; inspect <code>create-new</code>. Record its ID and saved run filename.</li></ol>
+<p class="expected">Expected: 5 planned/completed, <strong>4 passed / 1 failed</strong>, no errors or cancellations. <code>create-new</code> fails because it selects <code>find_customer</code> rather than <code>create_customer</code>. This is an intentional fixture regression, not an installation failure.</p>
+<div class="record"><div><label for="result-04">Test 04 result</label><select id="result-04" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-04">Test 04 notes / evidence</label><textarea id="notes-04" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-05-compare" aria-labelledby="title-05">
+<h3 id="title-05"><span>TEST 05</span>Compare the original pair</h3>
+<ol><li>Open Compare and explicitly select the baseline and candidate IDs from Tests 03–04.</li><li>Match all five rows to the reference table; inspect warnings and planned-attempt denominators.</li><li>Export the original evidence now if you need an unambiguous report before experiments. Exports are from Results.</li></ol>
+<p class="expected">Expected: <strong>3 improved / 1 regressed / 1 unchanged</strong>. Each side has one planned attempt per case. Different predetermined fixtures are disclosed; improvement is not attributed to description quality or a model.</p>
+<div class="record"><div><label for="result-05">Test 05 result</label><select id="result-05" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-05">Test 05 notes / evidence</label><textarea id="notes-05" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-06-description" aria-labelledby="title-06">
+<h3 id="title-06"><span>TEST 06</span>Description-only edits do not generate calls</h3>
+<ol><li>In Catalogs, copy the original candidate description for safekeeping, then change only the <code>find_customer</code> description to a distinctive sentence.</li><li>Leave tool names, schemas, Cases, and Simulation unchanged. Validate and run the candidate with one repetition.</li><li>Compare actual calls and checks with Test 04, not timestamps or IDs. Restore the original description and validate; do not save this experiment over the reference inputs.</li></ol>
+<p class="expected">Expected: the new run still has <strong>4 passed / 1 failed</strong> and identical fixture calls/scores. Its catalog hash changes; the suite and simulation hashes do not. Recorded metadata can differ. Description wording is not used to generate a response.</p>
+<div class="record"><div><label for="result-06">Test 06 result</label><select id="result-06" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-06">Test 06 notes / evidence</label><textarea id="notes-06" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-07-invalid-project" aria-labelledby="title-07">
+<h3 id="title-07"><span>TEST 07</span>Invalid project JSON is rejected</h3>
+<ol><li>Keep a copy of the candidate editor text. Remove a closing brace so the catalog is invalid JSON, then click Validate.</li><li>Inspect the file/path diagnostic. Verify a simulation cannot start and Save project is refused for invalid inputs.</li><li>Restore the exact original text and validate again before continuing.</li></ol>
+<p class="expected">Expected: an <strong>Invalid JSON text</strong> diagnostic identifies the candidate input; no new run is created and invalid inputs are not saved. Repair clears the validation error. A disabled run button is an acceptable prevention mechanism.</p>
+<div class="record"><div><label for="result-07">Test 07 result</label><select id="result-07" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-07">Test 07 notes / evidence</label><textarea id="notes-07" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-08-argument-json" aria-labelledby="title-08">
+<h3 id="title-08"><span>TEST 08</span>Malformed arguments and missing required fields are response failures</h3>
+<ol><li>In Simulation, preserve the original text. With Repetitions at <strong>1</strong>, under <code>candidate</code> → <code>find-existing</code> → <code>calls</code>, set the single call's <code>arguments</code> string to <code>"{"</code>. Keep the surrounding simulation document valid JSON and the tool name unchanged.</li><li>Validate; then run candidate once and inspect <code>find-existing</code>. Expect selection Pass, schema Fail, assertions Not evaluated; details mention invalid argument JSON, not an infrastructure Error. Totals: <strong>3 passed / 2 failed</strong>, 5 completed, 0 errors, 0 cancelled.</li><li>Restore the exact original Simulation text and validate before the next edit. The restored candidate's expected totals are <strong>4 passed / 1 failed</strong>; do not combine the two faults.</li><li>Now replace only <code>candidate</code> → <code>invoice-filter</code> → <code>calls[0]</code> with this missing-field call object:</li></ol>
+<pre>{"name":"list_invoices","arguments":"{\"status\":\"unpaid\"}"}</pre>
+<ol start="5"><li>Validate and run candidate once. Inspect <code>invoice-filter</code>: selection <strong>Pass</strong>, schema <strong>Fail</strong> because required <code>customer_id</code> is missing, assertions <strong>Not evaluated</strong>. Totals again: <strong>3 passed / 2 failed</strong>, 5 completed, 0 errors, 0 cancelled. This time the argument JSON parses, but violates the tool's schema.</li><li>Restore the original Simulation text, or restore this invoice call object, then validate and run candidate once to verify <strong>4 passed / 1 failed</strong>, 5 completed, 0 errors, 0 cancelled:</li></ol>
+<pre>{"name":"list_invoices","arguments":"{\"customer_id\":\"cus_123\",\"status\":\"unpaid\"}"}</pre>
+<p class="expected">Expected: project validation accepts these string fixtures; scoring records a response <strong>Fail</strong> for each independent fault, not an infrastructure Error. Both negative observations must match to mark Test 08 Pass. Restore after each experiment; do not save altered fixtures over the reference inputs. Older failed run snapshots remain unchanged after restoration.</p>
+<div class="record"><div><label for="result-08">Test 08 result</label><select id="result-08" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-08">Test 08 notes / evidence</label><textarea id="notes-08" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-09-semantics" aria-labelledby="title-09">
+<h3 id="title-09"><span>TEST 09</span>Schema-valid is not business-correct</h3>
+<ol><li>Inspect the original baseline's <code>invoice-filter</code>: selection and schema pass, but <code>/status equals "unpaid"</code> fails because the fixture says <code>paid</code>.</li><li>For an active negative check, change only the candidate invoice fixture's status from <code>unpaid</code> to <code>paid</code> inside its JSON-encoded argument string. Leave the schema and suite assertion unchanged.</li><li>Validate and run candidate once. Inspect the row, then restore the fixture to <code>unpaid</code> and validate.</li></ol>
+<p class="expected">Expected: both values are allowed by the schema enum. The altered candidate fails the semantic assertion, not selection or schema; candidate totals become 3 passed / 2 failed. Do not “fix” the test by weakening the assertion or changing the enum.</p>
+<div class="record"><div><label for="result-09">Test 09 result</label><select id="result-09" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-09">Test 09 notes / evidence</label><textarea id="notes-09" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-10-cancellation" aria-labelledby="title-10">
+<h3 id="title-10"><span>TEST 10</span>Cancellation and non-comparable attempts</h3>
+<ol><li>Use the restored demo inputs. Set Repetitions to <strong>10</strong> (50 planned attempts), start a baseline run, confirm, and immediately click <strong>Cancel run</strong> while it is still active.</li><li>Inspect counts and rows. If cancellation took effect, completed attempts retain their outcomes and remaining attempts are Cancelled with null checks.</li><li>For a like-for-like comparison, run candidate to completion at 10 repetitions and select that pair in Compare. Cases containing cancellations must be not comparable. Restore Repetitions to 1 afterward.</li></ol>
+<p class="expected">Expected if caught in time: cancelled attempts are neither passes nor failures; completed = passed + failed. <strong>The demo may finish too quickly.</strong> If all attempts finish before cancellation takes effect, record the actual counts and mark this check Blocked (timing) or Skipped, not a forced Pass. A repetition mismatch is a separate reason for non-comparability and does not prove cancellation.</p>
+<div class="record"><div><label for="result-10">Test 10 result</label><select id="result-10" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-10">Test 10 notes / evidence</label><textarea id="notes-10" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-11-import" aria-labelledby="title-11">
+<h3 id="title-11"><span>TEST 11</span>Imports preserve their source</h3>
+<ol><li>Make a disposable copy of a catalog outside the evaluation project's four input paths. Add a distinctive description in the copy and record its contents before import.</li><li>In Catalogs, choose <strong>Import candidate</strong>, select the copy, and confirm Import. Check the changed editor and unsaved state; inspect the source file and on-disk project input without saving Studio.</li><li>Optionally repeat with <strong>Import baseline</strong> or <strong>Import cases</strong> using matching demo copies. Restore the original editor inputs afterward and validate.</li></ol>
+<p class="expected">Expected: import replaces only the selected in-memory editor, not the source file or on-disk project. Simulation fixtures are not regenerated. Catalogs accept <code>{"tools":[...]}</code> with the version added, or <code>formatVersion: 1</code>; arbitrary MCP envelopes and extra tool fields are unsupported. Cases use the suite format.</p>
+<p class="small">Later Save project writes project destinations. If you deliberately import from one of those same paths, that path can change on a later save; source preservation describes the import operation, not permanent write protection.</p>
+<div class="record"><div><label for="result-11">Test 11 result</label><select id="result-11" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-11">Test 11 notes / evidence</label><textarea id="notes-11" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-12-save-load" aria-labelledby="title-12">
+<h3 id="title-12"><span>TEST 12</span>Save, reopen, preserve snapshots</h3>
+<ol><li>With reference inputs restored, change only a candidate description to a recognizable marker. Choose <strong>Save project</strong>, review the four-file replacement warning, and confirm.</li><li>Choose <strong>Open project</strong> or <strong>ToolCall Lens: Open Evaluation Project</strong>. Select the actual <code>toolcall-lens</code> folder, not its parent. Export any unsaved runs before accepting a replacement prompt.</li><li>Verify the description marker reloads and saved runs are listed. Inspect an original run's snapshot in its JSON file/export: it retains the original description and hashes.</li><li>Restore the reference description in Studio and Save project again so subsequent checks start from the original inputs.</li></ol>
+<p class="expected">Expected: explicit saves persist editor inputs; reopening reloads saved runs with their original input snapshots, not rescored versions of current editors. In-memory-only runs are not recovered by opening a project. Save without a project instead initiates project creation.</p>
+<div class="record"><div><label for="result-12">Test 12 result</label><select id="result-12" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-12">Test 12 notes / evidence</label><textarea id="notes-12" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-13-external-edits" aria-labelledby="title-13">
+<h3 id="title-13"><span>TEST 13</span>Protect external and unsaved editor changes</h3>
+<ol><li>With the disposable project open in Studio, open its <code>tools.candidate.json</code> in VS Code's text editor. Change a description but leave that text document unsaved.</li><li>Attempt Save project from Studio. Expect refusal because a destination has unsaved VS Code edits.</li><li>Save the text document to disk, then attempt Save project from Studio again and confirm the save warning. Expect an external-change refusal; verify the externally edited file remains intact.</li><li>Copy any needed Studio edits elsewhere before <strong>Open project</strong> reloads the disk version. Reconcile intentionally; restore the demo description in Studio and save if desired.</li></ol>
+<p class="expected">Expected: an already changed input is detected before project writes, with advice to open again. <strong>This is not a four-file transaction or filesystem lock.</strong> Files are written individually and a race/failure later in the save can leave earlier files written. Inspect all four files after a partial failure; keep backups and do not blindly retry.</p>
+<div class="record"><div><label for="result-13">Test 13 result</label><select id="result-13" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-13">Test 13 notes / evidence</label><textarea id="notes-13" data-notes maxlength="6000"></textarea></div></div>
+</article>
+<article class="test-case" id="test-14-exports" aria-labelledby="title-14">
+<h3 id="title-14"><span>TEST 14</span>JSON and HTML exports use the latest pair</h3>
+<ol><li>Restore original demo inputs, validate, and run a fresh baseline and candidate at one repetition. Record these latest IDs. Stay below the 20-run limit; use a fresh project if needed, exporting old evidence first.</li><li>Deliberately select older runs in Results/Compare if available. In Results choose <strong>Export JSON</strong> and <strong>Export HTML</strong>, using separate new report filenames. Review each sensitive-content confirmation.</li><li>Open JSON in a text editor and HTML in the browser. Check all session runs, exact calls, input snapshots, hashes, warnings, and the latest-pair comparison against the fresh run IDs and five-case reference.</li><li>Repeat an export to a disposable existing report and decline replacement; verify it remains unchanged. Never export over a project input. Review content before sharing.</li></ol>
+<p class="expected">Expected: exports contain <strong>all session runs</strong>; comparison uses the <strong>latest baseline and latest candidate</strong>, regardless of inspection selectors. With the restored pair: 3 improved / 1 regressed / 1 unchanged. HTML evidence is standalone and script-free; JSON identifies simulated mode. The worksheet download above is a separate manual record, not either of these extension reports.</p>
+<div class="record"><div><label for="result-14">Test 14 result</label><select id="result-14" data-result><option value="not-run" selected>Not run</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="blocked">Blocked</option><option value="skipped">Skipped</option></select></div><div><label for="notes-14">Test 14 notes / evidence</label><textarea id="notes-14" data-notes maxlength="6000"></textarea></div></div>
+</article>
+</form>
+<h3>After the worksheet: acceptance and evidence</h3>
+<p>Review all 14 observations, not just the number marked Pass. The original baseline's 2/3, candidate's 4/1, and comparison's 3/1/1 are intentional fixture outcomes; observing them is success for those manual checks. Investigate unexpected mismatches and record unresolved failures. A partial route, Not run, Skipped, or Blocked item is incomplete coverage, not a full-suite pass. A VSIX-only session leaves Marketplace installation pending even if every other check passes.</p>
+<p>There is <strong>no need to force cancellation timing</strong> or slow down your machine. If Test 10 completes too quickly, record the counts and timing limitation as Blocked or Skipped; verify other checks normally. Document this acceptance caveat rather than claiming cancellation coverage.</p>
+<p>Use <strong>Download manual results JSON</strong> before closing or refreshing; verify the file actually exists in your browser's download location. It contains user-entered notes and labels, cannot be imported back into this worksheet, and proves neither installation nor automated execution. Print or copy notes if downloads are restricted; do not lower browser security. Separately export the extension's JSON/HTML evidence from Results, record filenames and run IDs, and review all files for sensitive data. No download automatically uploads evidence or opens a support issue.</p>
+</section>
+<section id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">05 / Privacy, retention, and practical limits</h2>
+<div class="grid">
+<div class="card"><h3>Offline does not mean confidential</h3><p>This extension has no provider connection, telemetry client, credential collection, or tool execution. This guide has no remote resources or automatic network requests; its small inline script only counts your selections, resets fields, and downloads a local Blob. A hosted copy also has no automatic uploads; loading a hosted page itself requires a network request. External support links navigate only when explicitly clicked by you; review what you choose to submit.</p><p>Project inputs, saved runs, exports, and downloaded checklist notes are <strong>plaintext</strong>. They may include prompts, definitions, personal data, and responses. HTML escaping is not redaction. Hashes detect changes, not authenticity or origin. Use sanitized examples and review before sharing.</p></div>
+<div class="card"><h3>Files remain yours to manage</h3><p>There is no automatic expiry. Uninstalling does not delete user-owned projects or reports. Remove unwanted files yourself; backup, sync, and recipient copies have separate retention.</p><p>Unsaved text and runs are not guaranteed to survive VS Code or extension-host restarts. Studio remembers navigation state, not a backup of catalog/case text. VS Code, other extensions, OS services, and synced folders have their own network/privacy behavior.</p></div>
+</div>
+<ul>
+<li><strong>Scope:</strong> not a tool implementation test, Copilot traffic observer, model accuracy benchmark, server discovery tool, API mock generator, or live provider evaluator. No future capability or delivery date is promised.</li>
+<li><strong>Inputs:</strong> up to 50 tools per catalog, 1–100 suite cases, 1 MiB UTF-8 per input/import, plus nesting/node bounds. Root schemas must be objects. Imports support a defined MCP-style subset, not arbitrary server responses.</li>
+<li><strong>Schema subset:</strong> <code>type</code>, <code>properties</code>, <code>required</code>, <code>additionalProperties</code>, <code>items</code>, <code>enum</code>, <code>const</code>, <code>description</code>, <code>minimum</code>, <code>maximum</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>. Unsupported keywords (including references, combinators, patterns, format, and defaults) are rejected; nothing is fetched, coerced, or code-generated.</li>
+<li><strong>Runs:</strong> UI repetitions 1–10; at most 20 session/saved runs. Saved-run reads have a 20 MiB limit; compact valid inputs can still produce an oversized aggregate run. Keep fixtures small. Missing fixtures produce errors rather than fabricated expected responses.</li>
+<li><strong>Environment:</strong> Windows is the tested platform. Other operating systems, remote extension hosts, virtual workspaces, and browser-hosted VS Code have not been verified. Use trusted local filesystem folders; symbolic-link input files/project directories are rejected.</li>
+</ul>
+</section>
+<section id="help" aria-labelledby="help-title">
+<h2 id="help-title">06 / If something does not match</h2>
+<dl>
+<dt><strong>Commands are missing</strong></dt><dd>Check the active profile, installed version, and reload request. Use the Command Palette in the installed window, not a different Development Host. If Open User Guide is missing, open the bundled HTML directly and report the missing command; do not invent a hosted address.</dd>
+<dt><strong>Counts differ from 2/3 and 4/1</strong></dt><dd>Check the selected run ID, repetition count, and snapshots. Later editor fixes do not alter older results. Export needed evidence, then reload the demo for a clean reference; create a new project before running if you need saved evidence.</dd>
+<dt><strong>Save or export is blocked</strong></dt><dd>Check validation, unsaved destination text documents, disk changes, file permissions, size limits, and the 20-run cap. Preserve in-memory evidence first. Reopen and reconcile disk changes intentionally; a four-file save is not transactional.</dd>
+<dt><strong>Comparison is unavailable</strong></dt><dd>Select one recorded run of each label. Match suite, engine, and repetition settings; inspect missing/error/cancelled attempts. Never convert a not-comparable result into a success claim.</dd>
+<dt><strong>Browser download is unavailable</strong></dt><dd>Check local script/download restrictions. Copy notes or print rather than lowering browser security. A download request does not prove the browser saved the file; inspect your chosen download location.</dd>
+</dl>
+<p>For public support, use <a href="https://github.com/OmnixLabsOrg/ToolCall-Lens/issues" rel="noreferrer">ToolCall Lens GitHub issues</a>. This external link opens only when you explicitly click it; nothing is submitted automatically. Include the actual install source, extension/VS Code versions, operating system, sanitized steps, actual versus expected behavior, and relevant run IDs. Public issues are public: do not send credentials, personal data, confidential prompts, or unreviewed evaluation reports. The guide command still opens the fixed offline file, not this support site or a hosted guide.</p>
+<p><strong>License:</strong> MIT. Copyright (c) 2026 Mohammad Khalid Anwar. The package's LICENSE contains the complete terms and warranty disclaimer. Private distribution does not remove MIT reuse and redistribution permissions; retain the required copyright and permission notices.</p>
+</section>
+</main>
+</div>
+<footer><div class="wrap"><p><strong>ToolCall Lens is maintained by Mohammad Khalid Anwar, representing OmniX Labs.</strong></p><p class="small">Version 0.1.2 · Offline fixture inspection · Local manual worksheet · No model-quality claim</p></div></footer>
+<script>
+(() => {
+  'use strict';
+  const form = document.getElementById('checklist');
+  const cases = Array.from(form.querySelectorAll('.test-case'));
+  const progress = document.getElementById('progress');
+  const status = document.getElementById('download-status');
+  const reset = document.getElementById('reset-results');
+  const download = document.getElementById('export-results');
+  const states = ['not-run', 'pass', 'fail', 'blocked', 'skipped'];
+  function records() {
+    return cases.map(article => ({
+      id: article.id,
+      title: article.querySelector('h3').textContent.trim(),
+      result: article.querySelector('[data-result]').value,
+      notes: article.querySelector('[data-notes]').value
+    }));
+  }
+  function counts(rows) {
+    const totals = Object.fromEntries(states.map(state => [state, 0]));
+    rows.forEach(row => { if (states.includes(row.result)) totals[row.result]++; });
+    return totals;
+  }
+  function update() {
+    const totals = counts(records());
+    progress.textContent = `${cases.length - totals['not-run']} of ${cases.length} checks recorded · ${totals.pass} pass · ${totals.fail} fail · ${totals.blocked} blocked · ${totals.skipped} skipped · ${totals['not-run']} not run. Manual observations only.`;
+  }
+  form.reset();
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('change', update);
+  reset.addEventListener('click', () => {
+    form.reset();
+    update();
+    status.textContent = 'Worksheet cleared. No extension project, evidence report, or previously downloaded file was changed.';
+  });
+  download.addEventListener('click', () => {
+    let url;
+    let link;
+    try {
+      const tests = records();
+      const metadata = Object.fromEntries(Array.from(form.querySelectorAll('[data-meta]'), field => [field.dataset.meta, field.value]));
+      const report = {
+        formatVersion: 1,
+        kind: 'toolcall-lens-manual-checklist',
+        guideVersion: '0.1.2',
+        exportedAt: new Date().toISOString(),
+        disclaimer: 'User-entered manual observations only. Not automated extension proof, not extension run evidence, and not model-quality evidence.',
+        metadata,
+        counts: counts(tests),
+        tests
+      };
+      url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
+      link = document.createElement('a');
+      link.href = url;
+      link.download = 'toolcall-lens-manual-results-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+      document.body.append(link);
+      link.click();
+      status.textContent = 'Manual checklist download requested. Verify the file in your browser download location; nothing was uploaded.';
+    } catch {
+      status.textContent = 'Download unavailable. Copy your notes or print this page before leaving.';
+    } finally {
+      if (link) link.remove();
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  });
+  reset.disabled = false;
+  download.disabled = false;
+  update();
+})();
+</script>
+</body>
+</html>
